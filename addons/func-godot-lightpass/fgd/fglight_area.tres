@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="FuncGodotFGDPointClass" format=3 uid="uid://b8w4npkfyp6sr"]
+
+[ext_resource type="Resource" uid="uid://dt1ocn3xxxvsg" path="res://addons/func-godot-lightpass/fgd/base_fglight.tres" id="1_h6ykc"]
+[ext_resource type="Script" uid="uid://d1nwwgcrner8b" path="res://addons/func_godot/src/fgd/func_godot_fgd_point_class_display_descriptor.gd" id="2_vcbly"]
+[ext_resource type="Script" uid="uid://cxsqwtsqd8w33" path="res://addons/func_godot/src/fgd/func_godot_fgd_point_class.gd" id="3_h3c2i"]
+[ext_resource type="Script" uid="uid://cghf8aciupb57" path="res://addons/func-godot-lightpass/fgl_node.gd" id="4_jw30t"]
+
+[sub_resource type="Resource" id="Resource_h6ykc"]
+script = ExtResource("2_vcbly")
+display_asset_path = "\"models/general/light_area.png\""
+scale = "1"
+metadata/_custom_type_script = "uid://d1nwwgcrner8b"
+
+[resource]
+script = ExtResource("3_h3c2i")
+script_class = ExtResource("4_jw30t")
+display_descriptors = Array[ExtResource("2_vcbly")]([SubResource("Resource_h6ykc")])
+classname = "fglight_area"
+description = "Omnidirectional point light."
+base_classes = Array[Resource]([ExtResource("1_h6ykc")])
+class_properties = Dictionary[String, Variant]({
+"area_attenuation": 1.0,
+"area_normalize_energy": true,
+"area_range": 5.0,
+"area_size": Vector2(1, 1),
+"light_size": 0.5,
+"shadow_normal_bias": 1.0
+})
+class_property_descriptions = Dictionary[String, Variant]({
+"area_attenuation": "Controls the distance attenuation function for omnilights. A value of 0.0 will maintain a constant brightness through most of the range, but smoothly attenuate the light at the edge of the range. Use a value of 2.0 for physically accurate lights as it results in the proper inverse square attenutation.",
+"area_range": "Controls the distance attenuation function for omnilights."
+})
+meta_properties = Dictionary[String, Variant]({
+"color": Color(0.8, 0.8, 0.8, 1),
+"model": "{ \"path\": \"models/general/light_omni.png\", \"scale\": 1 }",
+"size": AABB(-8, -8, -8, 8, 8, 8)
+})
+node_class = "AreaLight3D"

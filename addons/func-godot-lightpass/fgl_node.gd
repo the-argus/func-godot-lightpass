@@ -26,6 +26,8 @@ func _ready() -> void:
 		classname = "fglight_spot"
 	elif is_class("OmniLight3D"):
 		classname = "fglight_omni"
+	elif is_class("AreaLight3D"):
+		classname = "fglight_area"
 	elif is_class("Decal"):
 		classname = "fgl_decal"
 	elif is_class("WorldEnvironment"):

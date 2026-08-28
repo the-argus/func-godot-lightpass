@@ -161,6 +161,22 @@ const _DEFAULTS_BY_CLASSNAME := {
 		# float spot_range[default: 5.0]
 		"spot_range": 5.0,
 	},
+	"AreaLight3D": {
+		# float area_attenuation [default: 1.0]
+		"area_attenuation": 1.0,
+		# bool area_normalize_energy[default: true]
+		"area_normalize_energy": true,
+		# float area_range[default: 5.0]
+		"area_range": 5.0,
+		# Vector2 area_size[default: Vector2(1, 1)]
+		"area_size": Vector2(1, 1),
+		# Texture2Darea_texture
+		"area_texture": null,
+		# float light_size[overrides Light3D: 0.5]
+		"light_size": 0.5,
+		# float shadow_normal_bias[overrides Light3D: 1.0]
+		"shadow_normal_bias": 1.0,
+	},
 	"Decal": {
 		# float albedo_mix[default: 1.0]
 		"albedo_mix": 1.0,
@@ -280,6 +296,12 @@ static func get_default_values_for_class(classname: String) -> Dictionary:
 			_DEFAULTS_BY_CLASSNAME["VisualInstance3D"], true).merged(
 			_DEFAULTS_BY_CLASSNAME["Light3D"], true).merged(
 			_DEFAULTS_BY_CLASSNAME["SpotLight3D"], true)
+		"AreaLight3D":
+			return _DEFAULTS_BY_CLASSNAME["Node"].merged(
+			_DEFAULTS_BY_CLASSNAME["Node3D"], true).merged(
+			_DEFAULTS_BY_CLASSNAME["VisualInstance3D"], true).merged(
+			_DEFAULTS_BY_CLASSNAME["Light3D"], true).merged(
+			_DEFAULTS_BY_CLASSNAME["AreaLight3D"], true)
 		"Decal":
 			return _DEFAULTS_BY_CLASSNAME["Node"].merged(
 			_DEFAULTS_BY_CLASSNAME["Node3D"], true).merged(
